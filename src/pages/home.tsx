@@ -52,14 +52,14 @@ export function Home() {
   const { t } = useTranslation()
 
   return (
-    <section className="flex flex-1 items-center py-12 sm:py-20">
+    <section className="flex flex-1 items-center pb-12 pt-6 sm:py-20">
       <Container>
         <TerminalWindow title="leo@dev: ~">
           <motion.div
             variants={container}
             initial="hidden"
             animate="show"
-            className="flex flex-col items-center gap-10 md:flex-row md:items-start"
+            className="flex flex-col items-center gap-8 md:flex-row md:items-start md:gap-10"
           >
             <motion.div variants={item} className="shrink-0">
               <AnimatedCard>
@@ -81,7 +81,7 @@ export function Home() {
                 </h1>
               </motion.div>
 
-              <motion.div variants={item} className="space-y-3">
+              <motion.div variants={item} className="hidden space-y-3 md:block">
                 <Prompt>cat about.txt</Prompt>
                 <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg md:mx-0">
                   {t('description')}
@@ -99,11 +99,13 @@ export function Home() {
                         rel="noopener noreferrer"
                         data-umami-event={`${name} link clicked`}
                         aria-label={`${t('url-link-aria-label')} ${name}`}
-                        className="group inline-flex items-center gap-2 rounded-full border bg-background/60 px-3.5 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground"
+                        className="group inline-flex items-center gap-2 rounded-full border bg-background/60 p-2.5 md:px-3.5 md:py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground"
                       >
-                        <Icon className="size-3.5 transition-colors group-hover:text-accent" />
-                        {name.toLowerCase()}
-                        <ArrowUpRight className="size-3 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                        <Icon className="size-4 transition-colors group-hover:text-accent md:size-3.5" />
+                        <span className="hidden md:inline">
+                          {name.toLowerCase()}
+                        </span>
+                        <ArrowUpRight className="hidden size-3 opacity-50 md:block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
                       </a>
                     </li>
                   ))}
